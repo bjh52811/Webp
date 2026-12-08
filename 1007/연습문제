@@ -1,0 +1,164 @@
+1번
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>자바스크립트 코드 위치</title>
+</head>
+<body>
+<h3>마우스를 올려 보세요</h3>
+<hr>
+
+<!-- 1. 기존 속성을 지우고 id를 부여합니다. -->
+<div id="myDiv">
+여기에 마우스를 올리면 배경색이 노란색으로 변합니다.
+</div>
+
+<!-- 2. script 태그를 만들어 이벤트를 처리합니다. -->
+<script>
+  let divObj = document.getElementById("myDiv");
+  
+  // 마우스를 올렸을 때 (onmouseover)
+  divObj.onmouseover = function() {
+    this.style.background = 'yellow';
+  };
+  
+  // 마우스를 벗어났을 때 (onmouseout)
+  divObj.onmouseout = function() {
+    this.style.background = 'white';
+  };
+</script>
+
+</body>
+</html>
+
+2번
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>자바스크립트 코드 위치</title>
+</head>
+<body>
+<h3>마우스를 올려 보세요</h3>
+<hr>
+
+<div id="myDiv">
+여기에 마우스를 올리면 배경색이 노란색으로 변합니다.
+</div>
+
+<!-- 외부의 6-1.js 파일을 불러오는 코드로 수정합니다. -->
+<script src="6-1.js"></script>
+
+</body>
+</html>
+
+3번
+<script>
+  for(let i = 1; i <= 5; i++) {
+    for(let j = 0; j < i; j++) {
+      document.write("*");
+    }
+    document.write("<br>");
+  }
+</script>
+
+<script>
+  document.write("<h3>document.write()로 표만들기</h3>");
+  document.write("<hr>");
+  document.write("<table border='1' style='border-collapse:collapse;'>");
+  
+  // 첫 번째 행 (n)
+  document.write("<tr>");
+  document.write("<td>n</td>");
+  for(let i = 0; i < 10; i++) {
+    document.write("<td>" + i + "</td>");
+  }
+  document.write("</tr>");
+  
+  // 두 번째 행 (n의 제곱)
+  document.write("<tr>");
+  document.write("<td>n<sup>2</sup></td>");
+  for(let i = 0; i < 10; i++) {
+    document.write("<td>" + (i * i) + "</td>");
+  }
+  document.write("</tr>");
+  
+  document.write("</table>");
+</script>
+
+4번
+
+<script>
+  let day = prompt("월화수목금토일 중에서 입력하세요", "");
+  let result = "";
+
+  switch(day) {
+    case "월": case "화": case "수": case "목":
+      result = "출근";
+      break;
+    case "금": case "토": case "일":
+      result = "휴일";
+      break;
+    default:
+      result = "잘못 입력하셨습니다.";
+  }
+  document.write(day + "는 " + result);
+</script>
+
+5번
+
+<script>
+  let password;
+  do {
+    password = prompt("암호를 대라", "");
+  } while(password !== "you");
+  
+  document.write("통과!");
+</script>
+
+6번
+
+let divObj = document.getElementById("myDiv");
+  
+divObj.onmouseover = function() {
+  this.style.background = 'yellow';
+};
+
+divObj.onmouseout = function() {
+  this.style.background = 'white';
+};
+
+7번
+
+<script>
+  let str = prompt("숫자 입력", "");
+  let n = parseInt(str);
+  
+  if (!isNaN(n)) {
+    let least = n % 10; // 가장 낮은 자리 수
+    let most = n;       // 가장 큰 자리 수
+    
+    // most가 10 미만이 될 때까지 계속 10으로 나눔 (교재 힌트 활용)[cite: 2]
+    while (most >= 10) {
+      most = Math.floor(most / 10);
+    }
+    
+    if (most === least) {
+      document.write(str + ": 같음");
+    } else {
+      document.write(str + ": 다름");
+    }
+  }
+</script>
+
+8번
+
+<script>
+  let exp = prompt("수식 입력", "");
+  if(exp !== null) {
+    let result = eval(exp);
+    document.write(exp + " = " + result);
+  }
+</script>
+
