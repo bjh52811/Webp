@@ -1,0 +1,147 @@
+ 1번
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>포커스와 onblur, onfocus</title>
+<script>
+    window.onblur = function() {
+        document.body.style.backgroundColor = "lightgray";
+    };
+    window.onfocus = function() {
+        document.body.style.backgroundColor = "white";
+    };
+</script>
+</head>
+<body>
+<h3>포커스와 onblur, onfocus</h3>
+<hr>
+<p>브라우저 바깥에 마우스를 클릭하면 window 객체에 blur 이벤트가 발생하고 다시 마우스를 클릭하면 window 객체에 focus 이벤트가 발생한다.</p>
+</body>
+</html>
+
+
+
+
+2번
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>라디오 버튼과 이미지 출력</title>
+<script>
+    function changeImage() {
+        let fruits = document.getElementsByName("fruit");
+        let img = document.getElementById("fruitImg");
+        for(let i = 0; i < fruits.length; i++) {
+            if(fruits[i].checked) {
+                img.src = fruits[i].value;
+                return;
+            }
+        }
+    }
+</script>
+</head>
+<body>
+<h3>라디오 버튼을 클릭하면 이미지를 출력합니다.</h3>
+<hr>
+<form>
+    <input type="radio" name="fruit" value="media/banana.png" onchange="changeImage()">바나나 
+    <input type="radio" name="fruit" value="media/mango.png" onchange="changeImage()">망고 
+    <input type="radio" name="fruit" value="media/apple.png" onchange="changeImage()">사과
+</form>
+<br>
+<img id="fruitImg" src="" alt="과일 이미지">
+</body>
+</html>
+
+3번
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>계산기 만들기</title>
+<script>
+    function calc(e) {
+        if(e.key === "Enter") {
+            let exp = document.getElementById("exp").value;
+            let result = document.getElementById("result");
+            try {
+                result.value = eval(exp);
+            } catch(err) {
+                result.value = "수식 오류";
+            }
+        }
+    }
+</script>
+</head>
+<body>
+<h3>계산기 만들기</h3>
+<hr>
+<p>수식을 입력하고 &lt;Enter&gt;를 입력하세요</p>
+<form>
+    식 <input type="text" id="exp" onkeydown="calc(event)"><br>
+    값 <input type="text" id="result" readonly>
+</form>
+</body>
+</html>
+
+4번
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>이미지 커서 만들기</title>
+<style>
+    #customCursor { 
+        position: absolute; 
+        width: 30px; 
+        height: 30px; 
+        pointer-events: none;
+    }
+</style>
+<script>
+    document.onmousemove = function(e) {
+        let cursor = document.getElementById("customCursor");
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+    };
+</script>
+</head>
+<body>
+<h3>이미지 커서 만들기</h3>
+<hr>
+<p>마우스를 움직이면 이미지로 만든 커서가 마우스를 따라 다닙니다</p>
+<img id="customCursor" src="media/cursor.png" alt="커서">
+</body>
+</html>
+
+5번
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>바탕 아무 곳에나 더블 클릭</title>
+<script>
+    document.ondblclick = function() {
+        let r = Math.floor(Math.random() * 256);
+        let g = Math.floor(Math.random() * 256);
+        let b = Math.floor(Math.random() * 256);
+        document.body.style.backgroundColor = "rgb(" + r + "," + g + "," + b + ")";
+    };
+</script>
+</head>
+<body>
+<h3>바탕 아무 곳에나 더블 클릭</h3>
+<hr>
+<p>바탕 아무 곳이나 더블클릭하면 배경색이 랜덤하게 변합니다.</p>
+</body>
+</html>
+
+
+
