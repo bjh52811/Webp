@@ -1,0 +1,204 @@
+1번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>난수</title>
+</head>
+<body>
+    <h3>난수 10개 생성</h3>
+    <hr>
+    <script>
+        let n =[];
+        for(let i =0; i<10; i++){
+            let a =Math.floor(Math.random()*101);
+            n[i]=a;
+        }
+        for(let i =0; i<10; i++){
+            document.write(n[i]+" ");
+        }
+        document.write("<hr>");
+
+        let big=n[0];
+
+        for(let i =0; i<10; i++){
+            big = Math.max(big, n[i]);
+        }
+        
+        document.write("제일 큰 수는 "+ big);
+        document.write("<hr>");
+
+        n.sort();
+        
+        for(let i =0; i<10; i++){
+            document.write(n[i]+" ");
+        }
+
+    </script>
+</body>
+</html>
+
+
+2번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정수 5개 입력받아 역순으로 출력</title>
+    <script src="./num2.js" defer></script>
+</head>
+<body>
+    <h3>정수 5개 입력받아 역순으로 출력</h3>
+    <hr>
+    <p>입력된 수의 배열<br><span id="numArray"></span></p>
+    <hr>
+    <p>역순으로 재정렬된 배열<br><span id="reversedArray"></span></p>
+</body>
+</html>
+
+3번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방문 시간이 오전 오후에 따라</title>
+    <script src="./num3.js" defer></script>
+</head>
+<body>
+    <h3>오전이면 lightskyblue, 오후이면 orange 배경</h3>
+    <hr>
+    <p>현재 시간 : <span id="currentTime"></span></p>
+</body>
+</html>
+
+4번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방문 요일에 따라 변하는</title>
+    <script src="./num4.js" defer></script>
+</head>
+<body>
+    <h3>일요일은 pink, 다른 요일은 gold 배경</h3>
+    <hr>
+    <p>오늘 : <span id="currentDate"></span></p>
+</body>
+</html>
+
+5번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문자열 배열 다루기</title>
+    <script src="./num5.js" defer></script>
+</head>
+<body>
+    <h3>문자열 배열 다루기</h3>
+    <hr>
+    <p>이름 : <span id="name"></span></p>
+    <p>가장 긴 이름: <span id="longestName"></span></p>
+    <p>가장 먼저 나오는 이름: <span id="firstName"></span></p>
+    <p>증가순 이름: <span id="orderName"></span></p>
+
+</body>
+</html>
+
+6번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문자열 분할</title>
+    <script src="./num6.js" ></script>
+</head>
+<body>
+
+</body>
+</html>
+
+7번
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17개의 CSS2 색이름과 색</title>
+    <link rel="stylesheet" href="./num7.css">
+    <script src="./num7.js" defer></script>
+</head>
+<body>
+    <h3>17개의 CSS2 색이름과 색</h3>
+    <hr>
+
+    <div id="1">maroon</div>
+    <div id="2">red</div>
+    <div id="3">orange</div>
+    <div id="4">yellow</div>
+    <div id="5">olive</div>
+    <div id="6">purple</div>
+    <div id="7">fuchsia</div>
+    <div id="8">white</div>
+    <div id="9">lime</div>
+    <div id="10">green</div>
+    <div id="11">navy</div>
+    <div id="12">blue</div>
+    <div id="13">aqua</div>
+    <div id="14">teal</div>
+    <div id="15">black</div>
+    <div id="16">silver</div>
+    <div id="17">gray</div>
+
+</body>
+</html>
+
+
+8번 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math.random()으로 랜덤한 색 만들기</title>
+    <script src="./num8.js" defer></script>
+    <link rel="stylesheet" href="./num8.css">
+</head>
+<body>
+    <h3>16개의 랜덤한 색 만들기</h3>
+    <hr>
+
+    <div id="1"></div>
+    <div id="2"></div>
+    <div id="3"></div>
+    <div id="4"></div>
+    <div id="5"></div>
+    <div id="6"></div>
+    <div id="7"></div>
+    <div id="8"></div>
+    <div id="9"></div>
+    <div id="10"></div>
+    <div id="11"></div>
+    <div id="12"></div>
+    <div id="13"></div>
+    <div id="14"></div>
+    <div id="15"></div>
+    <div id="16"></div>
+    <div id="17"></div>
+</body>
+</html>
+
